@@ -6,8 +6,6 @@ public class interactable : MonoBehaviour
 {
     public bool canCarry = true;
     public bool canBulldoze = true;
-    bool originalGravity;
-    bool originalKinematic;
     Rigidbody rb;
     Collider objectCollider;
     public float weight = 1f;
@@ -18,11 +16,11 @@ public class interactable : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         objectCollider = GetComponent<Collider>();
-        if (rb != null)
-        {
-            originalGravity = rb.useGravity;
-            originalKinematic = rb.isKinematic;
-        }
+        //if (rb != null)
+        //{
+        //    originalGravity = rb.useGravity;
+        //    originalKinematic = rb.isKinematic;
+        //}
     }
 
 
@@ -65,7 +63,7 @@ public class interactable : MonoBehaviour
         }
         else
         {
-            Debug.Log("NO HIT");// just throw it
+            Debug.Log("no ground hit");// just throw it
             rb.isKinematic = false; 
             rb.useGravity = true;
             rb.velocity = Vector3.zero;
@@ -73,8 +71,7 @@ public class interactable : MonoBehaviour
             rb.AddForce(transform.forward * weight, ForceMode.Impulse); // add force when dropped
         };
 
-        Physics.IgnoreCollision(objectCollider, carrierCollider, false);
-        
+        Physics.IgnoreCollision(objectCollider, carrierCollider, false);   
     }
 
 
@@ -84,7 +81,6 @@ public class interactable : MonoBehaviour
         {
         rb.isKinematic = false;
         rb.useGravity = true;
-        UnityEngine.Debug.Log("i was bulldozed");
         }
     }
 }

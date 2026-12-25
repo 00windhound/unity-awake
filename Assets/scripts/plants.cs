@@ -47,7 +47,6 @@ public class plants : MonoBehaviour
         boxCollision = GetComponent<BoxCollider>();
         rb = GetComponent<Rigidbody>();
 
-
         applyDna();  
         Resize();
         if(id == 0){id = global.Instance.newPlantId();}
@@ -65,6 +64,8 @@ public class plants : MonoBehaviour
         }
         global.Instance.plantsRunningList.Add(this);//add reference to global script
     }
+
+
 
 
     public void UpdatePlant()
@@ -100,7 +101,7 @@ public class plants : MonoBehaviour
             {
                 
                 // make sure it's rooted
-                if(rb != null && !rb.isKinematic) {rb.isKinematic = true;  rb.useGravity = false;}
+                if(rb != null && !rb.isKinematic) {rb.isKinematic = true;  rb.useGravity = false; UnityEngine.Debug.Log("rooting myself");}
                 // grow the plant
                 if (growth < dna.maxHeight || growth < dna.maxThickness)
                 {
@@ -227,6 +228,7 @@ public class plants : MonoBehaviour
     public PlantData Data()// for saving the game
     {
         PlantData data = new PlantData();
+        data.rotation = transform.eulerAngles;
         data.id = id;
         data.position = transform.position;
         data.age = age;
@@ -239,6 +241,7 @@ public class plants : MonoBehaviour
     public void LoadData(PlantData data)
     {
         transform.position = data.position;
+        transform.eulerAngles = data.rotation;
         id = data.id;
         age = data.age;
         growth = data.growth;
@@ -253,6 +256,7 @@ public class plants : MonoBehaviour
     public class PlantData
     {
         public UnityEngine.Vector3 position;
+        public UnityEngine.Vector3 rotation;
         public long id;
         public float age;
         public float growth;
@@ -269,7 +273,6 @@ public class plants : MonoBehaviour
         //public float outwardAngle;
 
     }
-
 
     
 }

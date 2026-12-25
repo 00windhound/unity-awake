@@ -191,7 +191,7 @@ public class player : MonoBehaviour
     }
 
 
-
+/*
     void OnCollisionEnter(Collision collision)
     {
         UnityEngine.Debug.Log("collision entered");
@@ -200,9 +200,30 @@ public class player : MonoBehaviour
             interactable interactableItem = collision.gameObject.GetComponent<interactable>();
             if (interactableItem != null){interactableItem.bulldoze();}
         }
+    }*/
+
+    void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+    //    Debug.Log("Player hit: " + hit.gameObject.name);
+        //UnityEngine.Debug.Log("collision entered");
+        if (bulldozing)
+        {
+            interactable interactableItem = hit.gameObject.GetComponent<interactable>();
+            if (interactableItem != null){interactableItem.bulldoze();}
+        }
+        Rigidbody objrb = hit.collider.attachedRigidbody;
+        if (objrb != null && !objrb.isKinematic)
+        {
+           // UnityEngine.Debug.Log("Pushing: " + objrb.gameObject.name);
+            //objrb.AddForce(hit.moveDirection * 5f, ForceMode.Impulse);
+           // UnityEngine.Debug.Log("objrb Velocity: " + objrb.velocity);
+            Vector3 pushDirection = transform.forward;
+            pushDirection.y = 0f;
+            pushDirection.Normalize();
+            objrb.WakeUp();
+            objrb.AddForce(pushDirection * 5f, ForceMode.Impulse);
+        }
     }
-
-
 
 
 
