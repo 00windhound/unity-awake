@@ -39,6 +39,18 @@ public class plantDNA
     public UnityEngine.Color stickColor = UnityEngine.Color.green;
     //stick
 
+    // branches
+    public int branchCount = 1;
+    public float branchHighestHeight = 1f;
+    public float branchLowestHeight = 0.1f;
+    public float branchDivisions = 0f;
+    public float branchDepth = 0f;
+    public float branchLength = 0f;
+    public float branchThickness = 0f;
+    //branches
+
+
+
 
     // leaves
 
@@ -49,13 +61,21 @@ public class plantDNA
 
     //flowers
 
+
+    // product
+
+    // product
+
         
     // breeding
     public int breedingFrequency = 5;
     //breeding
+
+
     //behavior
-    //public int maxAge = 6000;
+    
     //behavior
+
 
     public plantDNA Clone()
     {

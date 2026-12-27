@@ -23,7 +23,9 @@ public class plants : MonoBehaviour
     public Transform lod0transform;
     public SkinnedMeshRenderer trunkRenderer;
 
-    public GameObject stickPrefab;// maybe just do a skinnedMeshRenderer like the trunk
+    public GameObject stickPrefab;
+    public GameObject branchPrefab;
+
     
     
     public long id = 0;
@@ -46,6 +48,7 @@ public class plants : MonoBehaviour
         roundCollision = GetComponent<CapsuleCollider>();
         boxCollision = GetComponent<BoxCollider>();
         rb = GetComponent<Rigidbody>();
+        
 
         applyDna();  
         Resize();
@@ -150,6 +153,8 @@ public class plants : MonoBehaviour
         if (growth > dna.maxThickness) y = dna.maxThickness;
         if (growth > dna.maxHeight) z = dna.maxHeight;
         x = dna.trunkFlat * y; //is this right?
+        roundCollision.radius = x;//change collision shape size
+        roundCollision.height = z;
         lod0transform.localScale = new UnityEngine.Vector3(x, y, z);
         lod0transform.localPosition = new UnityEngine.Vector3(0f, 0f, 0f);
         
@@ -181,7 +186,7 @@ public class plants : MonoBehaviour
 
     public void applyDna()
     {
-        growSpeed = dna.growthSpeed;
+        //growSpeed = dna.growthSpeed;
         // apply trunk color
         trunkRenderer.material.color = dna.stemColor;
         
@@ -197,7 +202,7 @@ public class plants : MonoBehaviour
         int height1 = trunkRenderer.sharedMesh.GetBlendShapeIndex("height1");
         trunkRenderer.SetBlendShapeWeight(height1, dna.trunkSegment1Width);
 
-        // add branches
+        // add sticks
         for (int i = 0; i < dna.stickCount; i++)
         {
             GameObject stickObj = Instantiate(stickPrefab);
@@ -212,8 +217,25 @@ public class plants : MonoBehaviour
             sticks.Add(stickData);
         }
 
+
+        //add branches
+        for (int i = 0; i < dna.branchCount; i++)
+        {
+            GameObject branchObj = Instantiate(branchPrefab, transform);
+            branchObj.transform.localPosition = UnityEngine.Vector3.zero;
+            branchObj.transform.localRotation = UnityEngine.Quaternion.identity;
+            float trunkHeight = trunkRenderer.localBounds.size.y;
+            UnityEngine.Debug.Log("trunkHeight: " + trunkHeight);// at 0 
+            branchObj.transform.localPosition = new UnityEngine.Vector3(0, trunkHeight * dna.branchHighestHeight , 0);
+        }
+        // set branch height to be trunk height * max height
+        // get current trunk height
+        // figure out how to set branches at different heights
+       
+       //branchObj.transform.localPosition = new UnityEngine.Vector3(0,1,0);
+
       
-        // bake
+        // bake trunk
         Mesh trunkMesh = new Mesh();
         trunkMesh.name = "bakedTrunk";
         trunkRenderer.BakeMesh(trunkMesh);

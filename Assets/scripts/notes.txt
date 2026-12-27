@@ -7,45 +7,42 @@ player
         likely need to aim differently based on what movement mode im in
 
 
+save game
+    need to be able to delete saved game
+    need to reset the global id counter and list on load
+
+
 plants
     
         the new lods are causing issues in global
             resize the new LOD object not just the trunk
-            only lod0, culled has something left over
-        renderers have to be assigned to a LOD in order to change
-        how do i assign renderers to the LODs
-        i'll have to have the pre existing mesh renderer in the inspector
+      
         Decimate Modifier - learn what this is or a Unity mesh simplification package
-        bake the plant then symplify the baked mesh
-        might have to redo my baked mesh
-        create renderers as children to assign to LODs
     sick plants color and size don't show after loading, sick is restored but visual cues arent
-    not rendering in frame since using skinned mesh renderer
+    not rendering in frame
 
-get rid of living things class and script
 
-save game
-    need to be able to delete saved game
-    need to reset the global id counter and list on load
-    display plant count based on running list 
 
 limbs
     dont evolve what you don't have 
-    dna has two chunks for branches, each has
-        highest grow point
-        lowest grow point
-        quantities
-        divisions
-        depth
     dna has one chunk for leaves
     dna has one chunk for flowers
     dna has one chunk for branches
-    branches always attach to the trunk, no stacking branches
-    on start each thing is created and added to a list
+    
+    on start each thing is created and added to a list, no too many objects
+    creating split branches by adding branches will be heavy and messy
+    crerating blender meshes for each branch can be limiting but simpler code
+    add attachment points to branches 
+    am i combining meshes or growing plants separate to keep them from getting distorted?
+    keep branch objects with skinned mesh rendeerer and shape keys
+    create a branch object much like the trunk object.
+    maybe learn procedural branch creation
     branch devisions and depth is combined into one object
+    attachment points in unity in the trunk and branch objects
         more attachment points and more leaves
     hurt: branches are shrunk, every other update the plant regrows it instead of growing
         (make sure the leaves, flowers shrink too)
     grafting: a new branch can be added to the list of 
         branches(attached to base)
         leaves(attached to branch)
+    shape keys for branches, leaves, flowers

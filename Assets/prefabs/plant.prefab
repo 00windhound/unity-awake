@@ -235,6 +235,8 @@ MonoBehaviour:
   lod0transform: {fileID: 3791901753525185465}
   trunkRenderer: {fileID: 3000096721615039439}
   stickPrefab: {fileID: 919132149155446097, guid: 5361cefdb26bea5488bd001b16247dcc, type: 3}
+  branchPrefab: {fileID: 5362654379502465676, guid: fd03586bf0fba9d4884f862320bdf0b6, type: 3}
+  branchAttach1: {fileID: 0}
   id: 0
   age: 0
   growth: 0.01
@@ -262,6 +264,13 @@ MonoBehaviour:
     stickLowestY: 0.5
     stickDownwardAngle: 45
     stickColor: {r: 0, g: 1, b: 0, a: 1}
+    branchCount: 1
+    branchHighestHeight: 1
+    branchLowestHeight: 0.1
+    branchDivisions: 0
+    branchDepth: 0
+    branchLength: 0
+    branchThickness: 0
     breedingFrequency: 5
 --- !u!114 &817885739125368993
 MonoBehaviour:
